@@ -1,78 +1,45 @@
-<table width="100%">
-  <tr>
-    <td align="left" width="120">
-      <img src="https://assets.opencut.app/branding/symbol.svg" alt="OpenCut Logo" width="100" />
-    </td>
-    <td align="right">
-      <h1>OpenCut</h1>
-      <h3 style="margin-top: -10px;">A free and open source video editor for web, desktop, and mobile.</h3>
-    </td>
-  </tr>
-</table>
+# Nova Cut
 
-[![Discord](https://img.shields.io/discord/1386309140057690133?label=Discord&logo=discord&logoColor=fff&color=5865F2&style=flat)](https://discord.gg/zmR9N35cjK)
-[![X](https://img.shields.io/badge/follow-%40opencutapp-000?logo=x&logoColor=fff&style=flat)](https://x.com/opencutapp)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat)](LICENSE)
+Nova Cut is an open-source video editor project based on the OpenCut codebase. The goal is to build a polished editing experience that processes user media locally on their device, without uploading source videos to a hosted backend.
 
-## Status
+> **Project status:** This repository currently contains the early OpenCut rewrite, not a complete production-ready video editor. The editor routes in this revision are placeholders. Nova Cut branding and development setup are being prepared; core editing, media processing, and export behavior still need to be implemented and tested before public launch.
 
-**OpenCut is being rewritten from the ground up.** What's coming:
+## Privacy direction
 
-- An Editor API
-- First-class third party plugins (made possible by a plugin-first architecture)
-- Desktop, mobile, and browser from one codebase (Rust core)
-- MCP server (for AI agents)
-- Headless mode (automation, batch rendering)
-- A scripting tab directly in the editor
-
-You can still find the previous version at [opencut-app/opencut-classic](https://github.com/opencut-app/opencut-classic), which is the one to reach for today. [opencut.app](https://opencut.app) still runs the classic version. The rewrite will live at [new.opencut.app](https://new.opencut.app) until it's ready to take over.
+- Keep source video and audio on the user's device wherever the browser and editor architecture allow.
+- Do not add server-side video uploads or cloud processing without clearly documenting it and obtaining user consent.
+- Verify local media handling, project persistence, and export flows through code review and tests before claiming the editor is fully local.
 
 ## Development
 
-Install [proto](https://moonrepo.dev/proto) if you haven't already:
+This repository uses Moonrepo, Bun, Rust, and Proto to pin tool versions.
 
-**Linux, macOS, WSL:**
+Install Proto:
 
+**Linux, macOS, WSL**
 ```sh
 bash <(curl -fsSL https://moonrepo.dev/install/proto.sh)
 ```
 
-**Windows (PowerShell):**
-
+**Windows PowerShell**
 ```powershell
 irm https://moonrepo.dev/install/proto.ps1 | iex
 ```
 
-If shims fail to run, allow local scripts for your user:
-
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-```
-
-From the repo root:
+From the repository root:
 
 ```sh
-proto use    # installs the tools pinned in .prototools
+proto use
+moon run web:dev
+moon run api:dev
 ```
 
-```sh
-moon run web:dev       # localhost:5173
-moon run api:dev       # localhost:8787
-moon run desktop:dev   # see apps/desktop/README.md
-```
+The web development server runs on port 5173 and the API development server runs on port 8787. The current web app uses Vite, TanStack Start, React, and Cloudflare tooling. A static GitHub Pages deployment is not configured yet; the SSR/Cloudflare setup must be adapted and validated before Pages can host it.
 
-## Contributing
+## Upstream
 
-We're not set up to take outside contributions yet while the architecture is being designed. If you want to follow along, ask questions, or just hang out, [join the Discord](https://discord.gg/zmR9N35cjK) or [open an issue](https://github.com/opencut-app/opencut/issues).
-
-## Sponsors
-
-OpenCut is supported by companies that believe in open source creator tools.
-
-- [**fal.ai**](https://fal.ai?utm_source=github-opencut&utm_campaign=oss): Generative image, video, and audio models all in one place.
-
-Want your logo here? Reach out at [sponsor@opencut.app](mailto:sponsor@opencut.app).
+Nova Cut is derived from [OpenCut](https://github.com/OpenCut-app/OpenCut). The upstream project is under active rewrite and its README identifies the rewrite as unfinished. This repository retains the upstream MIT license and required copyright notice in [LICENSE](LICENSE).
 
 ## License
 
-[MIT](LICENSE)
+MIT. See [LICENSE](LICENSE) for the original copyright and license terms.
