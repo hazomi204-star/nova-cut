@@ -1,45 +1,48 @@
-# Nova Cut
+<div align="center">
+<img src="docs/assets/icon.svg" width="96" alt="Nova Cut">
 
-Nova Cut is an open-source video editor project based on the OpenCut codebase. The goal is to build a polished editing experience that processes user media locally on their device, without uploading source videos to a hosted backend.
+# Nova Cut — نوفا كات
 
-> **Project status:** This repository currently contains the early OpenCut rewrite, not a complete production-ready video editor. The editor routes in this revision are placeholders. Nova Cut branding and development setup are being prepared; core editing, media processing, and export behavior still need to be implemented and tested before public launch.
+محرر فيديو مجاني يعمل داخل المتصفح · A free, in-browser video editor
 
-## Privacy direction
+**[▶ جرّبه الآن / Live demo](https://hazomi204-star.github.io/nova-cut/)**
+</div>
 
-- Keep source video and audio on the user's device wherever the browser and editor architecture allow.
-- Do not add server-side video uploads or cloud processing without clearly documenting it and obtaining user consent.
-- Verify local media handling, project persistence, and export flows through code review and tests before claiming the editor is fully local.
+## المزايا
 
-## Development
+- استيراد الفيديو والصور والصوت من جهازك دون رفعها إلى أي خادم
+- خط زمني: قص الأطراف، تقسيم، إعادة ترتيب، حذف، تراجع وإعادة
+- نصوص قابلة للسحب، موسيقى، سرعة، صوت، فلاتر، تلاشي
+- أبعاد 16:9 و9:16 و1:1 و4:5 بدقة 720p أو 1080p
+- تصدير بلا علامة مائية، وحفظ تلقائي للمشروع في المتصفح
+- واجهة عربية وإنجليزية
 
-This repository uses Moonrepo, Bun, Rust, and Proto to pin tool versions.
+## Features
 
-Install Proto:
+Local import (no uploads), timeline editing with undo/redo, draggable text, music, speed, filters, fades, four aspect ratios, watermark-free export, autosave, Arabic and English UI.
 
-**Linux, macOS, WSL**
-```sh
-bash <(curl -fsSL https://moonrepo.dev/install/proto.sh)
-```
+Built with plain HTML, CSS and JavaScript (Canvas, Web Audio, MediaRecorder, IndexedDB). No dependencies, no build step.
 
-**Windows PowerShell**
-```powershell
-irm https://moonrepo.dev/install/proto.ps1 | iex
-```
-
-From the repository root:
+## Run locally
 
 ```sh
-proto use
-moon run web:dev
-moon run api:dev
+python3 -m http.server -d docs 8000
 ```
 
-The web development server runs on port 5173 and the API development server runs on port 8787. The current web app uses Vite, TanStack Start, React, and Cloudflare tooling. A static GitHub Pages deployment is not configured yet; the SSR/Cloudflare setup must be adapted and validated before Pages can host it.
+## Publish on GitHub Pages
 
-## Upstream
+Settings → Pages → Source: **Deploy from a branch** → Branch `main`, folder `/docs`.
 
-Nova Cut is derived from [OpenCut](https://github.com/OpenCut-app/OpenCut). The upstream project is under active rewrite and its README identifies the rewrite as unfinished. This repository retains the upstream MIT license and required copyright notice in [LICENSE](LICENSE).
+## Known limitations
 
-## License
+- Export runs in real time: a 5-minute video takes about 5 minutes, and the tab must stay visible.
+- Export is MP4 where the browser supports it, otherwise WebM. Chrome or Edge on desktop is recommended. Safari and phones have not been tested; filters may not apply in Safari.
+- One video track, one text track and one audio track row.
 
-MIT. See [LICENSE](LICENSE) for the original copyright and license terms.
+## Repository layout
+
+`docs/` is the working editor. `apps/` and `crates/` hold the early upstream rewrite (web, API, desktop), kept for future work and not used by the live site.
+
+## License and credits
+
+MIT. The repository started from [OpenCut](https://github.com/OpenCut-app/OpenCut); the editor in `docs/` is Nova Cut's own implementation. See [LICENSE](LICENSE).

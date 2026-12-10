@@ -1,4 +1,4 @@
-# OpenCut Desktop
+# Nova Cut Desktop
 
 Built with [GPUI](https://www.gpui.rs).
 

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova Cut — نوفا كات</title>
+<meta name="description" content="نوفا كات: محرر فيديو مجاني يعمل داخل المتصفح. Free in-browser video editor.">
+<link rel="icon" href="assets/icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="landing">
+<header>
+  <a class="logo" href="./"><img src="assets/icon.svg" alt=""><span data-i18n="brand"></span></a>
+  <button id="lang"></button>
+</header>
+<main>
+  <section class="hero">
+    <img src="assets/icon.svg" alt="" width="96" height="96">
+    <h1 data-i18n="tagline"></h1>
+    <p data-i18n="hero"></p>
+    <a class="button primary" href="editor.html" data-i18n="start"></a>
+  </section>
+  <section class="features">
+    <article><h2 data-i18n="f1"></h2><p data-i18n="f1d"></p></article>
+    <article><h2 data-i18n="f2"></h2><p data-i18n="f2d"></p></article>
+    <article><h2 data-i18n="f3"></h2><p data-i18n="f3d"></p></article>
+  </section>
+</main>
+<footer>© 2026 Nova Cut · <span data-i18n="based"></span></footer>
+<script type="module">
+import { applyLang, toggleLang } from './js/i18n.js';
+applyLang();
+document.getElementById('lang').onclick = toggleLang;
+</script>
+</body>
+</html>

@@ -1,15 +1,6 @@
-<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_16_39)">
-<mask id="mask0_16_39" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">
-<path d="M400 0H0V400H400V0Z" fill="white"/>
-</mask>
-<g mask="url(#mask0_16_39)">
-<path d="M400 117.163V282.838L282.838 400H117.163L0 282.838V117.163L117.163 0H282.838L400 117.163ZM100 100V300H300V100H100Z" fill="black"/>
-</g>
-</g>
-<defs>
-<clipPath id="clip0_16_39">
-<rect width="400" height="400" fill="white"/>
-</clipPath>
-</defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+<rect width="64" height="64" rx="15" fill="url(#g)"/>
+<path d="M32 9C34 24 40 30 55 32C40 34 34 40 32 55C30 40 24 34 9 32C24 30 30 24 32 9Z" fill="#0b0c14"/>
+<path d="M14 52L52 12" stroke="url(#g)" stroke-width="4.5"/>
 </svg>
