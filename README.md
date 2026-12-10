@@ -45,4 +45,4 @@ Settings → Pages → Source: **Deploy from a branch** → Branch `main`, folde
 
 ## License and credits
 
-MIT. The repository started from [OpenCut](https://github.com/OpenCut-app/OpenCut); the editor in `docs/` is Nova Cut's own implementation. See [LICENSE](LICENSE).
+MIT. Parts of this repository come from an MIT-licensed upstream project; its copyright notice is kept in [LICENSE](LICENSE).

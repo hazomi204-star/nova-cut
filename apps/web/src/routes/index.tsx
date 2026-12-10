@@ -68,7 +68,7 @@ function Home() {
 
       <footer className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/35">
         <span>Nova Cut · Community-built project</span>
-        <span>Based on OpenCut · MIT License</span>
+        <span>MIT License</span>
       </footer>
     </main>
   )
