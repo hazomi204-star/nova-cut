@@ -8,15 +8,17 @@ import appCss from '../styles.css?url'
 export const Route = createRootRoute({
   head: () => ({
     meta: [
-      {
-        charSet: 'utf-8',
-      },
+      { charSet: 'utf-8' },
       {
         name: 'viewport',
         content: 'width=device-width, initial-scale=1',
       },
       {
-        title: 'OpenCut rewrite | beta.opencut.app',
+        title: 'Nova Cut — Video Editor',
+      },
+      {
+        name: 'description',
+        content: 'Nova Cut is an open-source video editor project focused on editing media locally in your browser.',
       },
     ],
     links: [
