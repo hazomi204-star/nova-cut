@@ -78,7 +78,8 @@ function Editor() {
     try {
       const video = document.createElement('video')
       video.preload = 'auto'
-      video.muted = true
+      video.muted = false
+      video.volume = 0
       video.src = src
       await new Promise<void>((resolve, reject) => {
         video.onloadedmetadata = () => resolve()
@@ -89,6 +90,7 @@ function Editor() {
         video.onseeked = () => resolve()
         video.onerror = () => reject(new Error('Could not seek to the trim start.'))
       })
+      if (!('captureStream' in video) || typeof MediaRecorder === 'undefined') throw new Error('This browser does not support local video recording export. Try a recent Chrome or Edge browser.')
       const stream = video.captureStream()
       const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : MediaRecorder.isTypeSupported('video/webm;codecs=vp8') ? 'video/webm;codecs=vp8' : 'video/webm'
       const recorder = new MediaRecorder(stream, { mimeType: mime })
@@ -118,8 +120,8 @@ function Editor() {
       anchor.href = url
       anchor.download = `${file.name.replace(/\.[^.]+$/, '')}-trimmed.webm`
       anchor.click()
-      URL.revokeObjectURL(url)
-      setExportMessage('Export complete. Downloaded a WebM recording of the selected playback range. Browser capture may re-encode and can affect audio or frame accuracy.')
+      window.setTimeout(() => URL.revokeObjectURL(url), 1500)
+      setExportMessage('Export complete. Downloaded a WebM recording of the selected playback range. It is re-encoded in real time; audio capture and frame accuracy depend on browser support.')
     } catch (error) {
       setExportMessage(error instanceof Error ? error.message : 'Export failed. Try another supported video format or browser.')
     } finally {
