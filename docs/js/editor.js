@@ -425,6 +425,39 @@ document.addEventListener('visibilitychange', () => {
   else if (rec?.state === 'paused') { rec.resume(); clockStart = performance.now() - time * 1000; playing = true; }
 });
 
+/* ---------- portable project files ---------- */
+$('saveProject').onclick = () => {
+  const payload = { format: 'nova-cut-project', version: 1, project, media: [...media.values()].map((m) => ({ id: m.id, name: m.name, kind: m.kind, blob: m.blob })) };
+  const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'nova-cut-project.novacut'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+};
+$('loadProject').onclick = () => $('projectFile').click();
+$('projectFile').onchange = async (e) => {
+  const file = e.target.files?.[0]; e.target.value = '';
+  if (!file || exporting) return;
+  try {
+    const payload = JSON.parse(await file.text());
+    if (payload.format !== 'nova-cut-project' || payload.version !== 1 || !payload.project || !Array.isArray(payload.media)) throw new Error('format');
+    pause(); clearTimeout(saveTimer);
+    media.forEach((m) => URL.revokeObjectURL(m.url)); media.clear();
+    players.forEach((el) => { el.pause(); el.removeAttribute('src'); el.load(); }); players.clear();
+    await store.clearAll();
+    for (const raw of payload.media) {
+      if (!raw.blob || !['video','audio','image'].includes(raw.kind)) continue;
+      const m = { id: raw.id, name: raw.name, kind: raw.kind, blob: raw.blob };
+      await prepare(m); media.set(m.id, m);
+      await store.saveMedia({ id: m.id, name: m.name, kind: m.kind, blob: m.blob });
+    }
+    project = payload.project;
+    for (const k of ['clips','audio']) project[k] = (project[k] || []).filter((x) => media.has(x.mediaId));
+    project.texts = project.texts || [];
+    project.ratio = ['16:9','9:16','1:1','4:5'].includes(project.ratio) ? project.ratio : '16:9';
+    project.quality = [720,1080].includes(project.quality) ? project.quality : 720;
+    history.length = future.length = 0; selected = null; time = 0; lastSnap = JSON.stringify(project);
+    save(); render(); toast('Nova Cut project loaded');
+  } catch { toast('Invalid or unsupported Nova Cut project file'); }
+};
 /* ---------- events ---------- */
 $('file').onchange = (e) => { importFiles([...e.target.files]); e.target.value = ''; };
 $('importBtn').onclick = () => $('file').click();
