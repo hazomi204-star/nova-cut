@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+<title id="title">NOVA emblem</title>
+<defs><linearGradient id="g" x1="15" y1="15" x2="110" y2="110" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#00F0FF"/></linearGradient></defs>
+<rect width="128" height="128" rx="28" fill="#0A0A0A"/>
+<path d="M28 92V36h14l44 40V36h14v56H86L42 52v40H28Z" fill="url(#g)"/>
+<path d="M99 20l4 10 10 4-10 4-4 10-4-10-10-4 10-4 4-10Z" fill="#00F0FF"/>
+</svg>
