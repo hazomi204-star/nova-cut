@@ -428,6 +428,23 @@ document.addEventListener('visibilitychange', () => {
 /* ---------- events ---------- */
 $('file').onchange = (e) => { importFiles([...e.target.files]); e.target.value = ''; };
 $('importBtn').onclick = () => $('file').click();
+$('importUrl').onclick = async () => {
+  const input = prompt(t('urlPrompt'));
+  if (!input) return;
+  try {
+    const url = new URL(input.trim());
+    if (!['http:', 'https:'].includes(url.protocol)) throw new Error('protocol');
+    const response = await fetch(url.href, { mode: 'cors' });
+    if (!response.ok) throw new Error('fetch');
+    const blob = await response.blob();
+    if (!['video/', 'image/', 'audio/'].some((kind) => blob.type.startsWith(kind))) throw new Error('type');
+    const fallback = url.pathname.split('/').pop()?.split('?')[0] || 'remote-media';
+    const name = decodeURIComponent(fallback);
+    await importFiles([new File([blob], name, { type: blob.type })]);
+  } catch {
+    toast(t('urlBad'));
+  }
+};
 addEventListener('dragover', (e) => e.preventDefault());
 addEventListener('drop', (e) => { e.preventDefault(); if (!exporting) importFiles([...e.dataTransfer.files]); });
 $('play').onclick = () => (playing ? pause() : play());
