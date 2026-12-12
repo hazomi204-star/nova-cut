@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hazomi204-star.github.io/nova-cut/sitemap.xml
