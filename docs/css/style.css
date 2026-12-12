@@ -20,9 +20,9 @@ h2{font-size:14px;margin-bottom:10px}
 footer{text-align:center;padding:40px 16px}
 /* editor */
 .editor{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
-.editor main{flex:1;min-height:0;display:grid;gap:8px;padding:8px;grid-template-columns:240px minmax(0,1fr) 260px;grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"lib stage props" "tl tl tl"}
+.editor main{flex:1;min-height:0;display:grid;gap:8px;padding:8px;grid-template-columns:minmax(220px,300px) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(120px,auto) auto;grid-template-areas:"lib stage" "props stage" "tl tl"}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
-.lib{grid-area:lib;overflow:auto}.props{grid-area:props;overflow:auto}.timeline{grid-area:tl}
+.lib{grid-area:lib;overflow:auto;min-height:150px}.props{grid-area:props;overflow:auto;min-height:120px}.timeline{grid-area:tl}
 .wide{width:100%}.hint{margin-top:12px;text-align:center;border:1px dashed var(--line);border-radius:10px;padding:24px 10px}
 #library{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .asset{padding:4px;overflow:hidden;font-size:11px}.asset img,.asset div{width:100%;aspect-ratio:16/9;border-radius:5px;display:grid;place-items:center;background:#0d3b44;font-size:22px}.asset span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
